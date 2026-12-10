@@ -1133,7 +1133,7 @@
 												"path": "github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 											}
 										],
-										"schema_definition": "int64validator.Between(1, 15)"
+										"schema_definition": "int64validator.Between(1, 14)"
 									}
 								}
 							]
@@ -1749,7 +1749,7 @@
 												"path": "github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 											}
 										],
-										"schema_definition": "int64validator.Between(1, 15)"
+										"schema_definition": "int64validator.Between(1, 14)"
 									}
 								}
 							]
@@ -2044,7 +2044,7 @@
 												"path": "github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 											}
 										],
-										"schema_definition": "int64validator.Between(1, 15)"
+										"schema_definition": "int64validator.Between(1, 14)"
 									}
 								}
 							]
@@ -3198,7 +3198,7 @@
 												"path": "github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 											}
 										],
-										"schema_definition": "int64validator.Between(1, 15)"
+										"schema_definition": "int64validator.Between(1, 14)"
 									}
 								}
 							]
@@ -3518,7 +3518,7 @@
 												"path": "github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 											}
 										],
-										"schema_definition": "int64validator.Between(1, 15)"
+										"schema_definition": "int64validator.Between(1, 14)"
 									}
 								}
 							]
@@ -3998,7 +3998,7 @@
 												"path": "github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 											}
 										],
-										"schema_definition": "int64validator.Between(1, 15)"
+										"schema_definition": "int64validator.Between(1, 14)"
 									}
 								}
 							]
@@ -5213,7 +5213,7 @@
 												"path": "github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 											}
 										],
-										"schema_definition": "int64validator.Between(1, 15)"
+										"schema_definition": "int64validator.Between(1, 14)"
 									}
 								}
 							]
@@ -5494,7 +5494,7 @@
 												"path": "github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 											}
 										],
-										"schema_definition": "int64validator.Between(1, 15)"
+										"schema_definition": "int64validator.Between(1, 14)"
 									}
 								}
 							]

@@ -1002,7 +1002,7 @@ func httpMonitorSchema() schema.Schema {
 				Description:         "Its quorum: how many places failing together fail a round, or every place while fewer answer.",
 				MarkdownDescription: "Its quorum: how many places failing together fail a round, or every place while fewer answer.",
 				Validators: []validator.Int64{
-					int64validator.Between(1, 15),
+					int64validator.Between(1, 14),
 				},
 				PlanModifiers: []planmodifier.Int64{
 					int64planmodifier.UseStateForUnknown(),
@@ -1251,7 +1251,7 @@ func tcpMonitorSchema() schema.Schema {
 				Description:         "Its quorum: how many places failing together fail a round, or every place while fewer answer.",
 				MarkdownDescription: "Its quorum: how many places failing together fail a round, or every place while fewer answer.",
 				Validators: []validator.Int64{
-					int64validator.Between(1, 15),
+					int64validator.Between(1, 14),
 				},
 				PlanModifiers: []planmodifier.Int64{
 					int64planmodifier.UseStateForUnknown(),
@@ -1459,7 +1459,7 @@ func udpMonitorSchema() schema.Schema {
 				Description:         "Its quorum: how many places failing together fail a round, or every place while fewer answer.",
 				MarkdownDescription: "Its quorum: how many places failing together fail a round, or every place while fewer answer.",
 				Validators: []validator.Int64{
-					int64validator.Between(1, 15),
+					int64validator.Between(1, 14),
 				},
 				PlanModifiers: []planmodifier.Int64{
 					int64planmodifier.UseStateForUnknown(),
@@ -1698,7 +1698,7 @@ func dnsMonitorSchema() schema.Schema {
 				Description:         "Its quorum: how many places failing together fail a round, or every place while fewer answer.",
 				MarkdownDescription: "Its quorum: how many places failing together fail a round, or every place while fewer answer.",
 				Validators: []validator.Int64{
-					int64validator.Between(1, 15),
+					int64validator.Between(1, 14),
 				},
 				PlanModifiers: []planmodifier.Int64{
 					int64planmodifier.UseStateForUnknown(),
@@ -1909,7 +1909,7 @@ func pingMonitorSchema() schema.Schema {
 				Description:         "Its quorum: how many places failing together fail a round, or every place while fewer answer.",
 				MarkdownDescription: "Its quorum: how many places failing together fail a round, or every place while fewer answer.",
 				Validators: []validator.Int64{
-					int64validator.Between(1, 15),
+					int64validator.Between(1, 14),
 				},
 				PlanModifiers: []planmodifier.Int64{
 					int64planmodifier.UseStateForUnknown(),
@@ -2160,7 +2160,7 @@ func mailMonitorSchema() schema.Schema {
 				Description:         "Its quorum: how many places failing together fail a round, or every place while fewer answer.",
 				MarkdownDescription: "Its quorum: how many places failing together fail a round, or every place while fewer answer.",
 				Validators: []validator.Int64{
-					int64validator.Between(1, 15),
+					int64validator.Between(1, 14),
 				},
 				PlanModifiers: []planmodifier.Int64{
 					int64planmodifier.UseStateForUnknown(),
@@ -2395,7 +2395,7 @@ func grpcMonitorSchema() schema.Schema {
 				Description:         "Its quorum: how many places failing together fail a round, or every place while fewer answer.",
 				MarkdownDescription: "Its quorum: how many places failing together fail a round, or every place while fewer answer.",
 				Validators: []validator.Int64{
-					int64validator.Between(1, 15),
+					int64validator.Between(1, 14),
 				},
 				PlanModifiers: []planmodifier.Int64{
 					int64planmodifier.UseStateForUnknown(),
@@ -2853,7 +2853,7 @@ func browserMonitorSchema() schema.Schema {
 				Description:         "Its quorum: how many places failing together fail a round, or every place while fewer answer.",
 				MarkdownDescription: "Its quorum: how many places failing together fail a round, or every place while fewer answer.",
 				Validators: []validator.Int64{
-					int64validator.Between(1, 15),
+					int64validator.Between(1, 14),
 				},
 				PlanModifiers: []planmodifier.Int64{
 					int64planmodifier.UseStateForUnknown(),

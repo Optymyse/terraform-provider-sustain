@@ -92,7 +92,7 @@
     },
     {
       "name": "API",
-      "description": "This description of the API."
+      "description": "This description of the API, and whether Sustain answers."
     }
   ],
   "paths": {
@@ -179,6 +179,73 @@
             "apiToken": []
           }
         ]
+      }
+    },
+    "/api/v1/me/workspaces": {
+      "get": {
+        "operationId": "listWorkspaces",
+        "tags": [
+          "Workspace"
+        ],
+        "summary": "List your workspaces",
+        "description": "For anyone with access to the workspace.",
+        "x-sustain-access": "read",
+        "responses": {
+          "200": {
+            "description": "Each of your workspaces in Sustain, this one among them, and how many couldn't be checked just now.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkspaceChoices"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Refused"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "apiToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "operationId": "getHealth",
+        "tags": [
+          "API"
+        ],
+        "summary": "Check that Sustain answers",
+        "description": "Public: no sign-in.",
+        "x-sustain-access": "public",
+        "responses": {
+          "200": {
+            "description": "Sustain answers here, naming the version that gave the answer in its x-app-version header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Refused"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "security": []
       }
     },
     "/api/v1/settings": {
@@ -6420,6 +6487,272 @@
         ]
       }
     },
+    "/api/v1/phone": {
+      "get": {
+        "operationId": "getPhone",
+        "tags": [
+          "On-call"
+        ],
+        "summary": "Your phone, and the month's texts and calls",
+        "description": "For anyone with access to the workspace.",
+        "x-sustain-access": "read",
+        "responses": {
+          "200": {
+            "description": "Your phone here, null for none, and the plan's texts and calls this month.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhoneAnswer"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Refused"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "apiToken": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "setPhone",
+        "tags": [
+          "On-call"
+        ],
+        "summary": "Give your phone",
+        "description": "For anyone with access to the workspace.",
+        "x-sustain-access": "read",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewPhone"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Your phone, texted the code that makes it yours, unless it's yours already.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Phone"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Refused"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "apiToken": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "choosePhone",
+        "tags": [
+          "On-call"
+        ],
+        "summary": "Choose texts, calls or both",
+        "description": "For anyone with access to the workspace.",
+        "x-sustain-access": "read",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhoneChoice"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Your phone, as alerts now use it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Phone"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Refused"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "apiToken": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "removePhone",
+        "tags": [
+          "On-call"
+        ],
+        "summary": "Take your phone away",
+        "description": "For anyone with access to the workspace.",
+        "x-sustain-access": "read",
+        "responses": {
+          "200": {
+            "description": "Done.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Done"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Refused"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "apiToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/phone/verify": {
+      "post": {
+        "operationId": "verifyPhone",
+        "tags": [
+          "On-call"
+        ],
+        "summary": "Make your phone yours",
+        "description": "For anyone with access to the workspace.",
+        "x-sustain-access": "read",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhoneCode"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Your phone, yours now.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Phone"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Refused"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "apiToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/phone/test": {
+      "post": {
+        "operationId": "testPhone",
+        "tags": [
+          "On-call"
+        ],
+        "summary": "Text or call your phone now",
+        "description": "For anyone with access to the workspace.",
+        "x-sustain-access": "read",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhoneTest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "What Twilio did with it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelecomOutcome"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Refused"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "apiToken": []
+          }
+        ]
+      }
+    },
     "/api/v1/reports/weekly/preview": {
       "post": {
         "operationId": "previewWeeklyReport",
@@ -11528,8 +11861,7 @@
           "uk",
           "eu",
           "us",
-          "asia",
-          "au"
+          "asia"
         ],
         "description": "An area checks are made from."
       },
@@ -11652,6 +11984,10 @@
           "on_call_schedule.override_removed",
           "push_device.added",
           "push_device.removed",
+          "phone.added",
+          "phone.verified",
+          "phone.changed",
+          "phone.removed",
           "secret.created",
           "secret.changed",
           "secret.deleted",
@@ -11858,6 +12194,7 @@
           "alert_contact",
           "on_call_schedule",
           "push_device",
+          "phone",
           "secret",
           "private_location",
           "saved_filter",
@@ -12233,7 +12570,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -12791,7 +13128,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -12905,7 +13242,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -13047,7 +13384,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -13251,7 +13588,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -13487,7 +13824,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -13746,7 +14083,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -13874,7 +14211,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -14036,7 +14373,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -14236,10 +14573,10 @@
           "eu",
           "us",
           "asia",
-          "au",
           "cloudflare",
           "private",
-          "browser"
+          "browser",
+          "closed"
         ],
         "description": "Where a check came from, as usage counts it: an area, Cloudflare, standing in, or the workspace's own private locations."
       },
@@ -14334,7 +14671,9 @@
               "syd",
               "syd_verification",
               "browser",
-              "browser_verification"
+              "browser_verification",
+              "sjc",
+              "sjc_verification"
             ]
           },
           {
@@ -15234,7 +15573,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -15350,7 +15689,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -15497,7 +15836,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -15710,7 +16049,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -15952,7 +16291,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -16147,7 +16486,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -16280,7 +16619,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -16449,7 +16788,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -16816,7 +17155,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -17490,7 +17829,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -17650,6 +17989,24 @@
           "config"
         ],
         "description": "A gRPC server's monitor: its health, asked by the gRPC health checking protocol of a service or the server's own, over HTTP/2, secured with TLS when it asks."
+      },
+      "Health": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "True: Sustain answers."
+          },
+          "service": {
+            "type": "string",
+            "description": "`sustain-app`."
+          }
+        },
+        "required": [
+          "ok",
+          "service"
+        ],
+        "description": "That Sustain answers at this address. Like every answer of the API, it names the version that gave it in its x-app-version header."
       },
       "HeartbeatMonitor": {
         "type": "object",
@@ -17925,7 +18282,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -18375,10 +18732,12 @@
               "pagerduty",
               "opsgenie",
               "telegram",
+              "text",
+              "call",
               "console",
               "api"
             ],
-            "description": "What they took it through: an alert's email or channel, the console, or the API.",
+            "description": "What they took it through: an alert's email, channel, text or call, the console, or the API.",
             "x-nullable": true
           },
           "acknowledged_by_id": {
@@ -19207,10 +19566,12 @@
               "pagerduty",
               "opsgenie",
               "telegram",
+              "text",
+              "call",
               "console",
               "api"
             ],
-            "description": "What they took it through: an alert's email or channel, the console, or the API.",
+            "description": "What they took it through: an alert's email, channel, text or call, the console, or the API.",
             "x-nullable": true
           },
           "acknowledged_by_id": {
@@ -19809,7 +20170,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -20819,7 +21180,7 @@
               "places_to_fail": {
                 "type": "integer",
                 "minimum": 1,
-                "maximum": 15,
+                "maximum": 14,
                 "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
               },
               "confirmed_by": {
@@ -21231,7 +21592,7 @@
               "places_to_fail": {
                 "type": "integer",
                 "minimum": 1,
-                "maximum": 15,
+                "maximum": 14,
                 "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
               },
               "confirmed_by": {
@@ -21450,7 +21811,7 @@
               "places_to_fail": {
                 "type": "integer",
                 "minimum": 1,
-                "maximum": 15,
+                "maximum": 14,
                 "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
               },
               "confirmed_by": {
@@ -21633,7 +21994,7 @@
               "places_to_fail": {
                 "type": "integer",
                 "minimum": 1,
-                "maximum": 15,
+                "maximum": 14,
                 "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
               },
               "confirmed_by": {
@@ -21825,7 +22186,7 @@
               "places_to_fail": {
                 "type": "integer",
                 "minimum": 1,
-                "maximum": 15,
+                "maximum": 14,
                 "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
               },
               "confirmed_by": {
@@ -22001,7 +22362,7 @@
               "places_to_fail": {
                 "type": "integer",
                 "minimum": 1,
-                "maximum": 15,
+                "maximum": 14,
                 "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
               },
               "confirmed_by": {
@@ -22207,7 +22568,7 @@
               "places_to_fail": {
                 "type": "integer",
                 "minimum": 1,
-                "maximum": 15,
+                "maximum": 14,
                 "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
               },
               "confirmed_by": {
@@ -22402,7 +22763,7 @@
               "places_to_fail": {
                 "type": "integer",
                 "minimum": 1,
-                "maximum": 15,
+                "maximum": 14,
                 "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
               },
               "confirmed_by": {
@@ -23356,6 +23717,48 @@
           "user_ids"
         ],
         "additionalProperties": false
+      },
+      "NewPhone": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "GB",
+              "BE",
+              "BG",
+              "CY",
+              "DE",
+              "DK",
+              "EE",
+              "FR",
+              "GR",
+              "HR",
+              "HU",
+              "IT",
+              "LT",
+              "LU",
+              "LV",
+              "MT",
+              "NL",
+              "PL",
+              "PT",
+              "SE",
+              "SI",
+              "SK"
+            ]
+          }
+        },
+        "required": [
+          "number"
+        ],
+        "additionalProperties": false,
+        "description": "A person's phone: a mobile number, as they write it at home in its country, or from its country's code without one."
       },
       "NewPushDevice": {
         "type": "object",
@@ -24656,6 +25059,127 @@
         ],
         "description": "Someone and their Sustain, from Impa, as the suite's People API answers them."
       },
+      "Phone": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "string",
+            "description": "Its number, E.164, as +44 and the rest: a mobile in a country Sustain texts and calls."
+          },
+          "country": {
+            "description": "Its country's ISO 3166 code, such as GB: null when no numbering plan places it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "national": {
+            "type": "string",
+            "description": "Its number as its owner writes it at home, such as 07400 900123."
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "Whether it's theirs: the code it was texted given back. Nothing else is sent to it until then."
+          },
+          "texts": {
+            "type": "boolean",
+            "description": "Whether alerts text it."
+          },
+          "calls": {
+            "type": "boolean",
+            "description": "Whether alerts call it, asking for 1 to take the incident."
+          },
+          "added_at": {
+            "type": "string",
+            "description": "An ISO 8601 time in UTC."
+          },
+          "verified_at": {
+            "type": "string",
+            "description": "An ISO 8601 time in UTC.",
+            "x-nullable": true
+          }
+        },
+        "required": [
+          "number",
+          "country",
+          "national",
+          "verified",
+          "texts",
+          "calls",
+          "added_at",
+          "verified_at"
+        ],
+        "description": "The person's own phone, which alerts text and call once it's theirs (docs/SMS_AND_VOICE.md)."
+      },
+      "PhoneAnswer": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "$ref": "#/components/schemas/Phone",
+            "x-nullable": true
+          },
+          "allowance": {
+            "$ref": "#/components/schemas/TelecomAllowance"
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TelecomCountry"
+            }
+          }
+        },
+        "required": [
+          "phone",
+          "allowance",
+          "countries"
+        ],
+        "description": "The person's phone here, null for none, the plan's texts and calls this month, and the countries whose mobiles Sustain texts and calls."
+      },
+      "PhoneChoice": {
+        "type": "object",
+        "properties": {
+          "texts": {
+            "type": "boolean"
+          },
+          "calls": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "description": "What alerts do with the person's phone: text it, call it, or both; what isn't given is kept."
+      },
+      "PhoneCode": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false,
+        "description": "The six digits Sustain texted the phone."
+      },
+      "PhoneTest": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "text",
+              "call"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "additionalProperties": false,
+        "description": "A text or a call, now, to show the phone works."
+      },
       "PingMonitor": {
         "type": "object",
         "properties": {
@@ -24767,7 +25291,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -24915,15 +25439,16 @@
             "type": "string",
             "enum": [
               "lhr",
-              "ams",
               "fra",
-              "ord",
               "iad",
+              "sjc",
               "sin",
               "nrt",
-              "syd",
               "cloudflare",
-              "browser"
+              "browser",
+              "ams",
+              "ord",
+              "syd"
             ]
           },
           {
@@ -24932,7 +25457,7 @@
             "description": "A private location, by its id (docs/PRIVATE_LOCATIONS.md)."
           }
         ],
-        "description": "Where a check was made: an area's city, by its code; Cloudflare, standing in; or one of the workspace's private locations, by its id."
+        "description": "Where a check was made: an area's city, by its code, or one checks were made from until Fly.io closed it, Amsterdam (ams), Chicago (ord) or Sydney (syd), which what was kept then still names; Cloudflare, standing in; or one of the workspace's private locations, by its id."
       },
       "Plan": {
         "type": "object",
@@ -25041,6 +25566,18 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
             "description": "Browser checks' runs a UTC month; -1 is unlimited, and 0 none, so it has no browser checks."
+          },
+          "texts": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Texts to its people's phones a UTC month; -1 is unlimited, and 0 none."
+          },
+          "calls": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Calls to its people's phones a UTC month; -1 is unlimited, and 0 none."
           }
         },
         "required": [
@@ -25057,7 +25594,9 @@
           "clients",
           "subscribers",
           "private_locations",
-          "browser_runs"
+          "browser_runs",
+          "texts",
+          "calls"
         ],
         "description": "What a workspace's plan allows; a count of -1 is unlimited."
       },
@@ -27968,7 +28507,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -28153,6 +28692,87 @@
         ],
         "description": "A TCP port's monitor: a connection to its host's port, secured with TLS when it asks, what it sends once connected, and what the server must say."
       },
+      "TelecomAllowance": {
+        "type": "object",
+        "properties": {
+          "texts": {
+            "type": "object",
+            "properties": {
+              "used": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Texts sent this UTC month."
+              },
+              "included": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Texts the plan includes a month: 0 for none, null for no ceiling.",
+                "x-nullable": true
+              }
+            },
+            "required": [
+              "used",
+              "included"
+            ]
+          },
+          "calls": {
+            "type": "object",
+            "properties": {
+              "used": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Calls sent this UTC month."
+              },
+              "included": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Calls the plan includes a month: 0 for none, null for no ceiling.",
+                "x-nullable": true
+              }
+            },
+            "required": [
+              "used",
+              "included"
+            ]
+          }
+        },
+        "required": [
+          "texts",
+          "calls"
+        ],
+        "description": "The plan's texts and calls this UTC month: how many it includes of each, and how many are used. None past them is sent."
+      },
+      "TelecomCountry": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "description": "Its ISO 3166 code, such as GB."
+          },
+          "calling_code": {
+            "type": "string",
+            "description": "The code its numbers start with from abroad, such as 44 for +44."
+          }
+        },
+        "required": [
+          "country",
+          "calling_code"
+        ],
+        "description": "A country whose mobiles Sustain texts and calls."
+      },
+      "TelecomOutcome": {
+        "type": "string",
+        "enum": [
+          "sent",
+          "refused",
+          "failed"
+        ],
+        "description": "What Twilio did: took the text or call, refused it for good, or couldn't take it now."
+      },
       "TokenScope": {
         "type": "string",
         "enum": [
@@ -28274,7 +28894,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -28879,10 +29499,10 @@
                   "eu",
                   "us",
                   "asia",
-                  "au",
                   "cloudflare",
                   "private",
-                  "browser"
+                  "browser",
+                  "closed"
                 ]
               },
               "projected": {
@@ -28976,6 +29596,52 @@
             ],
             "description": "Browser checks' runs, as the plan counts them (docs/BROWSER_CHECKS.md)."
           },
+          "texts": {
+            "type": "object",
+            "properties": {
+              "used": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Texts to the workspace's people's phones this month, counted as each is sent."
+              },
+              "included": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "The texts the plan includes a month; null for no ceiling.",
+                "x-nullable": true
+              }
+            },
+            "required": [
+              "used",
+              "included"
+            ],
+            "description": "Texts, as the plan counts them (docs/SMS_AND_VOICE.md)."
+          },
+          "calls": {
+            "type": "object",
+            "properties": {
+              "used": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Calls to the workspace's people's phones this month, counted as each is made."
+              },
+              "included": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "The calls the plan includes a month; null for no ceiling.",
+                "x-nullable": true
+              }
+            },
+            "required": [
+              "used",
+              "included"
+            ],
+            "description": "Calls, as the plan counts them (docs/SMS_AND_VOICE.md)."
+          },
           "days": {
             "type": "array",
             "items": {
@@ -28993,6 +29659,8 @@
           "messages",
           "log_lines",
           "browser_runs",
+          "texts",
+          "calls",
           "days"
         ],
         "description": "What the workspace used in a month, each figure against its plan, with what the month's checks will come to."
@@ -29087,6 +29755,29 @@
           "logos"
         ],
         "description": "A workspace someone may open, as Sustain's own address lists them."
+      },
+      "WorkspaceChoices": {
+        "type": "object",
+        "properties": {
+          "workspaces": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkspaceChoice"
+            },
+            "description": "By name, this one among them. An API token's is its own workspace alone."
+          },
+          "unchecked": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "How many of the person's workspaces couldn't be checked just now: left out until they can be."
+          }
+        },
+        "required": [
+          "workspaces",
+          "unchecked"
+        ],
+        "description": "The person's workspaces in Sustain, each checked with Impa now, as Sustain's own address lists them: what a workspace's top bar offers."
       },
       "WorkspaceList": {
         "type": "object",
@@ -29323,7 +30014,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -29554,7 +30245,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -29795,7 +30486,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -29953,7 +30644,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -30121,7 +30812,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -30247,7 +30938,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -30383,7 +31074,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -30519,7 +31210,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -30665,7 +31356,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -30787,7 +31478,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -30919,7 +31610,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -31071,7 +31762,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -31233,7 +31924,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -31374,7 +32065,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -31525,7 +32216,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
@@ -31630,7 +32321,7 @@
           "places_to_fail": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 15,
+            "maximum": 14,
             "description": "Its quorum: how many places failing together fail a round, or every place while fewer answer."
           },
           "confirmed_by": {
