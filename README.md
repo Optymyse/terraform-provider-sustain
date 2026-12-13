@@ -101,8 +101,12 @@ nothing changed, and Go's format, vet and tests.
 Sustain's on Enterprise's plan, never a real workspace: in Sustain's repository, `pnpm ui:preview --port 4188 --plan
 enterprise --writable`; then here, `make acceptance`. Each step is planned again once it's applied, which must change
 nothing. An alert contact is the one resource it leaves out, as making one emails it, which a preview never sends.
-Every example in the docs is made as it's written, too. Terraform is the one `TF_ACC_TERRAFORM_PATH` names, or its
-latest, downloaded for the run.
+Every example in the docs is made as it's written, too. Terraform is the one `TF_ACC_TERRAFORM_PATH` names, or the
+[`Makefile`](Makefile)'s `TERRAFORM_VERSION`, downloaded for the run.
+
+Both steps run Terraform itself, `make check` to read the schema the docs are written from, and both run that one
+version, downloaded from HashiCorp and held to their signature, never whichever is their latest that day. A newer one
+is taken by changing `TERRAFORM_VERSION`.
 
 ## Docs
 

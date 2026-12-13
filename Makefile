@@ -2,6 +2,9 @@
 
 OPENAPI_GENERATOR := github.com/hashicorp/terraform-plugin-codegen-openapi/cmd/tfplugingen-openapi@v0.3.0
 DOCS_GENERATOR := github.com/hashicorp/terraform-plugin-docs/cmd/tfplugindocs@v0.25.0
+# The Terraform the docs and the acceptance tests run, downloaded from HashiCorp for each run and held to their
+# signature: one version, named here and changed here, as left unnamed both take whichever is their latest that day.
+TERRAFORM_VERSION := 1.17.3
 
 .PHONY: generate check test acceptance docs
 
@@ -27,11 +30,12 @@ test:
 
 # Each resource made, changed, imported and deleted by Terraform, in a writable local preview of Sustain's, which
 # Sustain's repository starts: `pnpm ui:preview --port 4188 --plan enterprise --writable`. Never a real workspace.
-# Terraform is the one TF_ACC_TERRAFORM_PATH names, or its latest, downloaded for the run.
+# Terraform is the one TF_ACC_TERRAFORM_PATH names, or TERRAFORM_VERSION, downloaded for the run.
 acceptance:
 	SUSTAIN_URL=$${SUSTAIN_URL:-http://acme.localhost:4188} SUSTAIN_TOKEN=$${SUSTAIN_TOKEN:-preview} TF_ACC=1 \
+		TF_ACC_TERRAFORM_VERSION=$(TERRAFORM_VERSION) \
 		go test ./internal/provider -run '^TestAcc' -count=1 -timeout 30m -v
 
-# docs/, from each schema's descriptions and examples/.
+# docs/, from each schema's descriptions and examples/, the schema read by Terraform itself, TERRAFORM_VERSION.
 docs:
-	GOFLAGS=-mod=mod go run $(DOCS_GENERATOR) generate --provider-name sustain
+	GOFLAGS=-mod=mod go run $(DOCS_GENERATOR) generate --provider-name sustain --tf-version $(TERRAFORM_VERSION)
